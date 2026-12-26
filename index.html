@@ -1,59 +1,65 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Arin Bansal: AI that shows its evidence</title>
-<meta name="description" content="Arin Bansal builds research tools and AI systems whose answers can be checked. Projects: Reijan, UIL, AutoML Suite and EcoDrive.">
-<meta property="og:title" content="Arin Bansal"><meta property="og:description" content="AI that shows its evidence."><meta property="og:image" content="https://kiritokageyama.github.io/img/reijan-galaxy.jpg">
-<meta name="theme-color" content="#0a0b0e"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230a0b0e'/><circle cx='16' cy='16' r='8' fill='none' stroke='%23ff9a4a' stroke-width='4'/></svg>">
+<title>Arin Bansal</title>
+<meta name="description" content="Arin Bansal, computer science student at UPES Dehradun. Interpretable machine learning and tools for research.">
+<meta property="og:title" content="Arin Bansal"><meta property="og:description" content="Interpretable machine learning and tools for research."><meta property="og:image" content="https://kiritokageyama.github.io/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='black'/><circle cx='16' cy='16' r='8' fill='none' stroke='%23ff5a1f' stroke-width='4'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#0a0b0e;--lift:#13151b;--line:#2a2e38;--text:#f2efe9;--soft:#aeb2bd;--ember:#ff9a4a;--held:#6fd6b0;--fell:#ff8d84;--pad:clamp(20px,5vw,80px);color-scheme:dark}
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{background:var(--bg);color:var(--text);font:400 17px/1.6 Sora,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-a{color:inherit;text-underline-offset:.25em;text-decoration-color:var(--ember);text-decoration-thickness:1px}a:hover{color:var(--ember)}:focus-visible{outline:2px solid var(--ember);outline-offset:4px;border-radius:4px}
-h1,h2,h3{font-family:Syne,Sora,sans-serif;font-weight:800;line-height:1.02;text-wrap:balance;letter-spacing:-.02em}
-img{display:block;width:100%;height:auto}.wrap{max-width:1320px;margin:auto;padding-inline:var(--pad)}
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px)}
-nav .wrap{display:flex;gap:28px;align-items:center;min-height:64px}nav a{text-decoration:none;font-size:15px;padding:8px 0}nav b{margin-right:auto;font:700 18px Syne}
-.hero{padding-block:clamp(56px,10vh,120px) 48px;display:grid;gap:28px}
-.hero h1{font-size:clamp(46px,10.4vw,158px);line-height:.9}.hero p{max-width:34em;font-size:clamp(18px,1.6vw,22px);color:var(--soft)}
-.cta{display:flex;flex-wrap:wrap;gap:12px}.btn{display:inline-block;padding:13px 22px;border-radius:99px;border:1px solid var(--line);text-decoration:none;font-weight:500}.btn.main{background:var(--ember);border-color:var(--ember);color:#1c0e02}.btn:hover{border-color:var(--ember)}.btn.main:hover{background:#ffb478;color:#1c0e02}
-.shot{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000}
-section{padding-block:clamp(72px,11vw,150px) 0}h2{font-size:clamp(34px,5.2vw,72px);margin-bottom:20px}.lead{max-width:40em;color:var(--soft);margin-bottom:44px}
-.proj{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,4vw,64px);align-items:center;margin-bottom:clamp(64px,9vw,120px)}.proj.flip{grid-template-columns:7fr 5fr}
-.proj h3{font-size:clamp(34px,4.4vw,60px);margin-bottom:16px}.proj p{color:var(--soft);margin-bottom:18px}.links{display:flex;flex-wrap:wrap;gap:8px 24px}.links a{padding:6px 0}
-.small{display:grid;grid-template-columns:1fr 1fr;gap:20px}.small article{background:var(--lift);border-radius:18px;padding:clamp(22px,3vw,38px)}.small h3{font-size:28px;margin-bottom:12px}.small p{color:var(--soft);margin-bottom:16px}
-.ledger{list-style:none;padding:0;border-top:1px solid var(--line)}.ledger li{display:grid;grid-template-columns:5fr 6fr 150px;gap:12px 36px;padding:26px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.ledger strong{font-weight:600;font-size:19px;line-height:1.4}.ledger span{color:var(--soft)}.ledger em{font:700 18px Syne;font-style:normal;text-align:right}.held{color:var(--held)}.fell{color:var(--fell)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,96px)}.two h2{font-size:clamp(28px,3.4vw,46px)}.two li{margin-bottom:22px;color:var(--soft)}.two ul{padding:0;list-style:none}.two strong{display:block;color:var(--text);font-weight:600}
-footer{margin-top:clamp(80px,12vw,160px);border-top:1px solid var(--line);padding-block:clamp(56px,8vw,110px) 48px}footer h2{font-size:clamp(38px,7vw,104px)}footer .mail{font-size:clamp(18px,2.4vw,32px);overflow-wrap:anywhere}footer .links{margin-top:32px}
-@media(max-width:820px){.proj,.proj.flip,.small,.two{grid-template-columns:1fr}.proj.flip>:first-child{order:2}.ledger li{grid-template-columns:1fr}.ledger em{text-align:left}nav .wrap{gap:18px}}
-@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.hero-shot{animation:grow linear both;animation-timeline:view();animation-range:entry 0% cover 45%}@keyframes grow{from{transform:scale(.88)}to{transform:none}}}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style></head><body>
-<nav aria-label="Main"><div class="wrap"><b>Arin Bansal</b><a href="#work">Work</a><a href="#results">Results</a><a href="#contact">Contact</a></div></nav>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Hanken+Grotesk:wght@400;500;700&family=Martian+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css"></head><body>
+<a class="skip" href="#uil">Skip to the work</a>
+<nav aria-label="Main"><a href="#top">Arin Bansal</a><span></span><a href="#uil">UIL</a><a href="#reijan">Reijan</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
 <main>
-<header class="wrap hero"><h1>AI that shows its evidence.</h1>
-<p>I’m Arin Bansal, a computer science student at UPES Dehradun. I build research tools and learning systems whose answers a person can check, correct and replay.</p>
-<div class="cta"><a class="btn main" href="#work">See the work</a><a class="btn" href="https://github.com/KiritoKageyama">GitHub</a></div></header>
-<div class="wrap"><div class="shot hero-shot"><img src="img/reijan-galaxy.jpg" width="1800" height="1125" alt="Reijan’s home page, with three note vaults drawn as a galaxy around a black hole"></div></div>
+<header id="top" class="fall"><div class="stage">
+  <canvas id="hole" aria-hidden="true"></canvas>
+  <div class="title"><h1 aria-label="I build AI you can check."><span aria-hidden="true">I build AI</span><span aria-hidden="true">you can</span><span aria-hidden="true">check.</span></h1>
+  <p id="intro">Arin Bansal, computer science student at UPES Dehradun. I work on interpretable machine learning and tools for research.</p>
+  <div class="controls" id="controls"><button id="light" aria-pressed="false">Show the light</button><button id="pause" aria-pressed="false">Pause motion</button><button id="sound" aria-pressed="false">Turn on sound</button><span>The pointer has gravity. Hold for more.</span></div></div>
+  <div class="burst" aria-hidden="true"></div>
+</div></header>
 
-<section class="wrap" id="work"><h2>Work</h2><p class="lead">Two long projects, and the ones that led to them.</p>
-<article class="proj"><div><h3>Reijan</h3><p>A research workspace for Windows. Notes, papers, maps and AI live together and run on your own PC. It asks before anything goes to a cloud model.</p><p>In development. The code is private, and the preview is open to everyone.</p><div class="links"><a href="https://github.com/KiritoKageyama/reijan-showcase">See the preview</a></div></div><div class="shot"><img loading="lazy" src="img/reijan-overview.jpg" width="1800" height="1125" alt="Reijan’s Overview page, with a 3D map of a sample vault"></div></article>
-<article class="proj flip"><div class="shot"><img loading="lazy" src="img/uil-console.jpg" width="1800" height="1125" alt="UIL’s Mission Control after a run on the breast cancer dataset"></div><div><h3>UIL</h3><p>The Universal Intelligence Layer keeps a history of what a model learned and why. Its models print as a law you can read, and editing the law edits the model.</p><p>Open source under the MIT licence.</p><div class="links"><a href="/uil/">Visit the UIL site</a><a href="https://github.com/KiritoKageyama/uil">Read the code</a></div></div></article>
-<div class="small"><article><h3>AutoML Suite</h3><p>Feature selection and hyperparameter tuning with metaheuristic search, on desktop and Android from one Java core.</p><a href="https://github.com/KiritoKageyama/automl-desk-android">AutoML Suite on GitHub</a></article>
-<article><h3>EcoDrive</h3><p>An Android app that estimates vehicle emissions and suggests lower-emission routes and driving habits.</p><a href="https://github.com/KiritoKageyama/Eco_Drive">EcoDrive on GitHub</a></article></div></section>
+<section id="uil" class="orange"><div class="wrap">
+  <h2>A model you can read and edit</h2>
+  <p class="lead">UIL writes a classifier as a short equation. This one separates malignant from benign breast tumour samples, using 6 of 30 measurements. Move a slider to change the model.</p>
+  <div class="lab">
+    <div class="terms" id="terms"></div>
+    <div class="score"><p id="score" aria-live="polite"><b>138</b> of 143 correct</p><div id="cases" role="img" aria-label="143 test samples"></div>
+      <p class="key"><i>#</i> called malignant <i>.</i> called benign <i class="bad">#</i> wrong</p>
+      <button id="reset">Restore UIL’s law</button></div>
+  </div>
+  <p class="note">Tested on 143 held-out samples from the public Wisconsin dataset, one split. A demonstration, not a medical tool.</p>
+  <dl class="brief"><div><dt>Question</dt><dd>Can a model improve by studying its own past runs?</dd></div><div><dt>What I built</dt><dd>A system that logs every run, extracts rules from the logs, and exports its model as an equation.</dd></div><div><dt>What I found</dt><dd>The rules did not improve accuracy. The readable equation was the useful part.</dd></div></dl>
+  <div class="ledger"><h3>Results</h3>
+    <dl><div><dt>The equation gives the same predictions as the model.</dt><dd>Confirmed</dd></div>
+    <div><dt>Editing it with outside knowledge repaired a misled model: +0.314 accuracy, 147 paired runs. The expert was simulated.</dt><dd>Confirmed in simulation</dd></div>
+    <div><dt>Learning from past runs changed accuracy by −0.0079 on average, over four datasets.</dt><dd>Not supported</dd></div>
+    <div><dt>Outside the training range, UIL’s symbolic regression beat the best baseline in 0 of 21 cases.</dt><dd>Not supported</dd></div></dl></div>
+  <figure><img loading="lazy" src="img/uil-console.jpg" width="1600" height="1000" alt="UIL’s Mission Control after a run on the breast cancer dataset"><figcaption>The UIL console after a run.</figcaption></figure>
+  <p class="links"><a href="https://github.com/KiritoKageyama/uil">Read the code</a><a href="https://github.com/KiritoKageyama/uil#running-it">Run it yourself</a></p>
+</div></section>
 
-<section class="wrap" id="results"><h2>What held up, and what didn’t</h2><p class="lead">I test my own claims and publish the ones that fail. These are from UIL.</p>
-<ul class="ledger">
-<li><strong>The printed law is the model.</strong><span>Reading the law gives the same predictions as the sparse linear model. Round-trip tests cover it.</span><em class="held">Held up</em></li>
-<li><strong>Outside knowledge can repair a misled model.</strong><span>+0.314 accuracy over 147 paired runs with a planted artifact. The expert was a program, not a person.</span><em class="held">Held up, in simulation</em></li>
-<li><strong>A layer that learns from past runs improves accuracy.</strong><span>With its rules mined and applied, the average change was −0.0079 across four datasets.</span><em class="fell">Didn’t hold</em></li>
-<li><strong>UIL’s symbolic regression wins outside the training range.</strong><span>It beat the best extrapolating baseline in 0 of 21 cases.</span><em class="fell">Didn’t hold</em></li>
-</ul></section>
+<section id="reijan" class="galaxy"><div class="sky"><canvas id="galaxy" aria-hidden="true"></canvas><div class="wrap">
+  <h2>Reijan</h2><p class="lead">A research workspace for Windows. Notes, papers, maps and a local AI model in one place. It asks before using a cloud model.</p>
+  <p class="hint">The stars follow gravity. Move or touch to disturb them. Hold for more.</p></div></div>
+  <div class="strip" tabindex="0" role="region" aria-label="Reijan screenshots, scroll sideways">
+    <figure><img loading="lazy" src="img/01-home-galaxy.jpg" width="1600" height="1000" alt="Three note vaults around a black hole"><figcaption>All vaults</figcaption></figure>
+    <figure><img loading="lazy" src="img/09-overview.jpg" width="1600" height="1000" alt="Overview page with a 3D map, tasks and links"><figcaption>Vault overview</figcaption></figure>
+    <figure><img loading="lazy" src="img/03-canvas.jpg" width="1440" height="900" alt="The canvas with connected notes"><figcaption>Canvas</figcaption></figure>
+    <figure><img loading="lazy" src="img/04-tag-graph.jpg" width="1600" height="1000" alt="The tag graph"><figcaption>Tag graph</figcaption></figure>
+    <figure><img loading="lazy" src="img/05-writing.jpg" width="1440" height="900" alt="The paper writing page"><figcaption>Paper writing</figcaption></figure>
+    <figure><img loading="lazy" src="img/07-planner.jpg" width="1600" height="1000" alt="The planner with a day schedule"><figcaption>Planner</figcaption></figure>
+  </div>
+  <dl class="wrap brief"><div><dt>Problem</dt><dd>Research is spread across a PDF reader, a notes app, a reference manager and a chatbot.</dd></div><div><dt>What I built</dt><dd>One workspace where notes, papers and AI answers stay linked to their sources.</dd></div><div><dt>Status</dt><dd>Working and in testing. The code is private for now.</dd></div></dl>
+  <p class="wrap links"><a href="https://github.com/KiritoKageyama/reijan-showcase">See the preview</a></p>
+</section>
 
-<section class="wrap two"><div><h2>Papers</h2><ul><li><strong>A Transparent and Resource-Efficient AutoML Framework with Agentic Guidance and Meta-Heuristic Feature Selection</strong>A. Bansal, P. C. B. S. Negi. ICT for Intelligent Systems (ICTIS), Springer LNNS.</li><li><strong>A Novel Efficient Approach for Feature Selection for Enhanced Performance in Breast Cancer Prediction</strong>ANTIC-2024, Banaras Hindu University.</li></ul></div>
-<div><h2>Experience</h2><ul><li><strong>Research intern, IIT Indore, SPML Lab</strong>June to July 2026</li><li><strong>Research intern, NIT Delhi</strong>June to July 2025</li><li><strong>B.Tech in Computer Science (Big Data), UPES Dehradun</strong>2023 to present</li></ul></div></section>
+<section id="work" class="white"><div class="wrap">
+  <h2>Earlier work</h2>
+  <div class="pair"><article><h3>AutoML Suite</h3><p>Automated feature selection and tuning, on desktop and Android.</p><a href="https://github.com/KiritoKageyama/automl-desk-android">AutoML Suite on GitHub</a></article>
+  <article><h3>EcoDrive</h3><p>An Android app that estimates vehicle emissions and compares routes.</p><a href="https://github.com/KiritoKageyama/Eco_Drive">EcoDrive on GitHub</a></article></div>
+  <div class="pair"><div><h3>Papers</h3><ul><li><strong>A Transparent and Resource-Efficient AutoML Framework with Agentic Guidance and Meta-Heuristic Feature Selection.</strong> A. Bansal, P. C. B. S. Negi. ICTIS, Springer LNNS.</li><li><strong>A Novel Efficient Approach for Feature Selection for Enhanced Performance in Breast Cancer Prediction.</strong> ANTIC-2024, Banaras Hindu University.</li></ul></div>
+  <div><h3>Experience</h3><ul><li><strong>IIT Indore, SPML Lab.</strong> Research intern, June to July 2026.</li><li><strong>NIT Delhi.</strong> Research intern, June to July 2025.</li><li><strong>UPES Dehradun.</strong> B.Tech in Computer Science (Big Data), 2023 to present.</li></ul></div></div>
+</div></section>
 </main>
-<footer id="contact"><div class="wrap"><h2>Found a mistake? Have an idea?</h2><p class="lead">I’m open to corrections, collaboration and research conversations.</p><a class="mail" href="mailto:arinbansal02@gmail.com">arinbansal02@gmail.com</a><div class="links"><a href="https://github.com/KiritoKageyama">GitHub</a><a href="https://linkedin.com/in/arin-bansal-418903286">LinkedIn</a></div></div></footer>
-</body></html>
+<footer id="contact" class="water"><canvas id="water" aria-hidden="true"></canvas><div class="wrap"><h2>Make a wave</h2><p class="lead">Corrections, questions and collaboration are welcome.</p><p class="links"><a href="mailto:arinbansal02@gmail.com">arinbansal02@gmail.com</a><a href="https://github.com/KiritoKageyama">GitHub</a><a href="https://linkedin.com/in/arin-bansal-418903286">LinkedIn</a><a href="resume.html">Résumé</a></p></div></footer>
+<script src="law.js"></script><script src="site.js"></script></body></html>
