@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#000000"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='black'/><circle cx='16' cy='16' r='8' fill='none' stroke='%23ff5a1f' stroke-width='4'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Hanken+Grotesk:wght@400;500;700&family=Martian+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css"></head><body>
+<link rel="stylesheet" href="site.css?v=4"></head><body>
 <a class="skip" href="#uil">Skip to the work</a>
 <nav aria-label="Main"><a href="#top">Arin Bansal</a><span></span><a href="#uil">UIL</a><a href="#reijan">Reijan</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
 <main>
@@ -19,16 +19,20 @@
 </div></header>
 
 <section id="uil" class="orange"><div class="wrap">
-  <h2>A model you can read and edit</h2>
-  <p class="lead">UIL writes a classifier as a short equation. This one separates malignant from benign breast tumour samples, using 6 of 30 measurements. Move a slider to change the model.</p>
+  <h2>Universal Intelligence Layer</h2>
+  <p class="lead">UIL sits on top of an ordinary classifier. It watches each run, works out why the model did well or badly, and keeps what it learns as rules you can read, correct and undo.</p>
+  <div class="ring" id="ring"><canvas aria-hidden="true"></canvas><button data-d="Measures the dataset and picks a learner that suits it." aria-pressed="true">Fingerprint</button><button data-d="Tries different settings and sets of features." aria-pressed="false">Search</button><button data-d="Records every attempt and how it turned out." aria-pressed="false">Journal</button><button data-d="Looks for rules that explain the good and bad runs." aria-pressed="false">Rule miner</button><button data-d="Stores the rules, how they relate, and how sure it is of each." aria-pressed="false">Knowledge graph</button><button data-d="Changes one thing at a time to check whether a rule really causes the result." aria-pressed="false">Cause tests</button><button data-d="Read, edit or reject any rule. The next run uses your version." aria-pressed="false">You</button><button data-d="Logs every change, so earlier states can be rebuilt." aria-pressed="false">History</button><p id="part" aria-live="polite"><strong>Fingerprint</strong> Measures the dataset and picks a learner that suits it.</p></div>
+  <p class="lead works">It works with XGBoost, Random Forest, KNN, neural networks and its own symbolic learner.</p>
+  <h3 class="eg">Example: a model you can edit</h3>
+  <p class="lead">UIL’s symbolic learner writes its model as an equation. This one was trained on public breast tumour data and tells malignant from benign samples. Drag a slider to change the equation and see what it gets wrong.</p>
   <div class="lab">
     <div class="terms" id="terms"></div>
     <div class="score"><p id="score" aria-live="polite"><b>138</b> of 143 correct</p><div id="cases" role="img" aria-label="143 test samples"></div>
       <p class="key"><i>#</i> called malignant <i>.</i> called benign <i class="bad">#</i> wrong</p>
-      <button id="reset">Restore UIL’s law</button></div>
+      <button id="reset">Restore UIL’s equation</button></div>
   </div>
-  <p class="note">Tested on 143 held-out samples from the public Wisconsin dataset, one split. A demonstration, not a medical tool.</p>
-  <dl class="brief"><div><dt>Question</dt><dd>Can a model improve by studying its own past runs?</dd></div><div><dt>What I built</dt><dd>A system that logs every run, extracts rules from the logs, and exports its model as an equation.</dd></div><div><dt>What I found</dt><dd>The rules did not improve accuracy. The readable equation was the useful part.</dd></div></dl>
+  <p class="note">Tested on 143 held-out samples from the Wisconsin dataset, one split. “Largest” is the dataset’s “worst” value. A demonstration, not a medical tool.</p>
+  <dl class="brief"><div><dt>Question</dt><dd>Can a model improve by studying its own past runs?</dd></div><div><dt>Method</dt><dd>I ran the system with its learning layer on and off, across datasets and random seeds.</dd></div><div><dt>Finding</dt><dd>The learned rules did not improve accuracy. The readable, editable model was the useful part.</dd></div></dl>
   <div class="ledger"><h3>Results</h3>
     <dl><div><dt>The equation gives the same predictions as the model.</dt><dd>Confirmed</dd></div>
     <div><dt>Editing it with outside knowledge repaired a misled model: +0.314 accuracy, 147 paired runs. The expert was simulated.</dt><dd>Confirmed in simulation</dd></div>
@@ -62,4 +66,4 @@
 </div></section>
 </main>
 <footer id="contact" class="water"><canvas id="water" aria-hidden="true"></canvas><div class="wrap"><h2>Make a wave</h2><p class="lead">Corrections, questions and collaboration are welcome.</p><p class="links"><a href="mailto:arinbansal02@gmail.com">arinbansal02@gmail.com</a><a href="https://github.com/KiritoKageyama">GitHub</a><a href="https://linkedin.com/in/arin-bansal-418903286">LinkedIn</a><a href="resume.html">Résumé</a></p></div></footer>
-<script src="law.js"></script><script src="site.js"></script></body></html>
+<script src="law.js?v=4"></script><script src="site.js?v=4"></script></body></html>

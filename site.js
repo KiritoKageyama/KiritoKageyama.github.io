@@ -50,7 +50,7 @@ const A=g.prog(QUAD,SCENE),B=g.prog(QUAD,SHOW);g.bindVertexArray(g.createVertexA
 const tex=(fil)=>{const t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);for(const[k,q]of[[g.TEXTURE_MIN_FILTER,fil],[g.TEXTURE_MAG_FILTER,fil],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]])g.texParameteri(g.TEXTURE_2D,k,q);return t};
 const mk=f=>({t:tex(f),f:g.createFramebuffer(),w:0,h:0}),lo=mk(g.NEAREST),hi=mk(g.LINEAR),gl=tex(g.LINEAR);
 const size=(b,w,h)=>{if(b.w===w&&b.h===h)return;b.w=w;b.h=h;g.bindTexture(g.TEXTURE_2D,b.t);g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,w,h,0,g.RGBA,g.UNSIGNED_BYTE,null);g.bindFramebuffer(g.FRAMEBUFFER,b.f);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,b.t,0)};
-let cw,ch,dpr,scale=.75,slow=0,lx=0,ly=0,lr=0;
+let cw,ch,dpr,scale=innerWidth<821?.5:.75,slow=0,lx=0,ly=0,lr=0;
 const setup=()=>{dpr=Math.min(devicePixelRatio||1,2);hole.width=Math.round(innerWidth*dpr);hole.height=Math.round(hole.clientHeight*dpr);const nar=innerWidth<821;cw=Math.round((nar?6:8)*dpr);ch=Math.round((nar?11:14)*dpr);
 const c=document.createElement('canvas');c.width=cw*ng;c.height=ch;const x=c.getContext('2d');x.fillStyle='#fff';x.font=`700 ${ch*.82}px "Martian Mono",monospace`;x.textAlign='center';x.textBaseline='middle';[...G].forEach((s,i)=>{x.save();x.translate(cw*(i+.5),ch*.52);x.scale(.86,1);x.fillText(s,0,0);x.restore()});g.bindTexture(g.TEXTURE_2D,gl);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,c);g.canvasKey=innerWidth+'x'+hole.clientHeight+dpr};
 document.fonts.load('700 16px "Martian Mono"').finally(()=>{g.canvasKey='';wake()});
@@ -64,7 +64,7 @@ g.bindFramebuffer(g.FRAMEBUFFER,null);g.viewport(0,0,W,H);g.useProgram(B.p);[lo.
 if(!paused)letters();if(dt>.034)slow++;else slow=Math.max(0,slow-1);if(slow>25&&scale>.25){scale*=.7;slow=0}if(paused&&Math.abs(light-lightTo)>.01)L.dirty=true});
 })();
 // Pull towards the pointer: softened inverse-square, with a tidal stretch along the line of force and a push towards the viewer.
-function tug(x,y,k=1){if(paused||ptr.m<.01)return'';const dx=ptr.x-x,dy=ptr.y-y,d2=dx*dx+dy*dy,R=150,f=ptr.m*k*R*R/(d2+R*R);if(f<.02)return'';const d=Math.sqrt(d2)+1,g=Math.min(d*.55,46*f),a=Math.atan2(dy,dx),s=1+Math.min(.75,.26*f);return`translate(${(dx/d*g).toFixed(1)}px,${(dy/d*g).toFixed(1)}px) rotate(${a.toFixed(3)}rad) scale(${s.toFixed(3)},${(1/Math.sqrt(s)).toFixed(3)}) rotate(${(-a).toFixed(3)}rad) scale(${(1+.1*Math.min(f,2)).toFixed(3)})`}
+function tug(x,y,k=1){if(paused||ptr.m<.01)return'';const dx=ptr.x-x,dy=ptr.y-y,d2=dx*dx+dy*dy,R=innerWidth<821?80:150,f=ptr.m*k*R*R/(d2+R*R);if(f<.02)return'';const d=Math.sqrt(d2)+1,g=Math.min(d*.45,(innerWidth<821?16:46)*f),a=Math.atan2(dy,dx),s=1+Math.min(.75,.26*f);return`translate(${(dx/d*g).toFixed(1)}px,${(dy/d*g).toFixed(1)}px) rotate(${a.toFixed(3)}rad) scale(${s.toFixed(3)},${(1/Math.sqrt(s)).toFixed(3)}) rotate(${(-a).toFixed(3)}rad) scale(${(1+.1*Math.min(f,2)).toFixed(3)})`}
 const pulled=[];function splitText(e){e.setAttribute('aria-label',e.textContent);e.innerHTML=e.textContent.split(' ').map(w=>`<span class="gw" aria-hidden="true">${[...w].map(q=>`<span class="gl">${q}</span>`).join('')}</span>`).join(' ')}
 function track(box,els,k){const o={box,els:[...els],k,on:false,pos:null};pulled.push(o);new IntersectionObserver(e=>{o.on=e[e.length-1].isIntersecting;o.pos=null}).observe(box)}
 function pullAll(){for(const o of pulled){if(!o.on)continue;const b=o.box.getBoundingClientRect();if(!o.pos||o.w!==b.width||o.h!==b.height){o.els.forEach(e=>e.style.transform='');o.w=b.width;o.h=b.height;o.pos=o.els.map(e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2-b.left,r.top+r.height/2-b.top]})}
@@ -86,7 +86,7 @@ $('#pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'Play motion'
 box.innerHTML=L.terms.map((t,i)=>`<div class="term"><output for="w${i}"></output><label for="w${i}">${t.n}</label><input id="w${i}" type="range" min="0" max="200" value="100"></div>`).join('')+`<div class="term fix"><output>${fmt(L.b)}</output><span>fixed offset</span></div>`;
 const rows=[...box.querySelectorAll('.term:not(.fix)')],cases=$('#cases');cases.innerHTML=L.y.map(()=>'<i></i>').join('');const cut=Math.log(L.t/(1-L.t));
 function run(){let ok=0;const m=[];L.X.forEach((x,i)=>{let z=L.b;L.terms.forEach((t,j)=>z+=t.c*w[j]*x[j]);const p=z>=cut?1:0,g=p===L.y[i];ok+=g;const c=cases.children[i];c.textContent=p?'#':'.';c.className=g?'':'bad'});
-rows.forEach((r,j)=>{r.classList.toggle('off',!w[j]);r.querySelector('output').textContent=w[j]?fmt(L.terms[j].c*w[j]):'gone';r.querySelector('input').setAttribute('aria-valuetext',Math.round(w[j]*100)+'% of UIL’s weight')});$('#score').innerHTML=`<b>${ok}</b> of ${L.y.length} correct`;return ok}
+rows.forEach((r,j)=>{r.classList.toggle('off',!w[j]);r.querySelector('output').textContent=w[j]?fmt(L.terms[j].c*w[j]):'gone';r.querySelector('input').style.setProperty('--v',w[j]*50+'%');r.querySelector('input').setAttribute('aria-valuetext',Math.round(w[j]*100)+'% of UIL’s weight')});$('#score').innerHTML=`<b>${ok}</b> of ${L.y.length} correct`;return ok}
 rows.forEach((r,j)=>r.querySelector('input').oninput=e=>{w[j]=e.target.value/100;run()});$('#reset').onclick=()=>{w.fill(1);rows.forEach(r=>r.querySelector('input').value=100);run()};run();track(cases,cases.children,.45)})();
 
 /* Galaxy. Test stars orbit in a flat-rotation halo while a companion mass (the pointer) pulls tides out of the disc. */
@@ -126,9 +126,21 @@ x.globalAlpha=1;x.textAlign='left';x.font='700 15px "Martian Mono",monospace';
 if(dt&&M>.05&&my>0){poke(mx/cw,my/rh,(ptr.down?.3:.09)*M,3)}})})();
 
 /* Menu colour follows the section under it. */
-(function(){const n=$('nav'),S=[...document.querySelectorAll('.orange,.white')],f=()=>{const e=S.find(e=>{const b=e.getBoundingClientRect();return b.top<=0&&b.bottom>60}),k=$('.sky').getBoundingClientRect().bottom<70&&$('#work').getBoundingClientRect().top>0;n.style.background=e?getComputedStyle(e).backgroundColor:k?'#000':'';n.classList.toggle('ink',S.some(e=>{const b=e.getBoundingClientRect();return b.top<40&&b.bottom>40})||(P>.955&&!still&&fall.getBoundingClientRect().bottom>40))};addEventListener('scroll',f,{passive:true});f()})();
+(function(){const n=$('nav'),S=[...document.querySelectorAll('.orange,.white')],f=()=>{const e=S.find(e=>{const b=e.getBoundingClientRect();return b.top<=0&&b.bottom>60}),k=$('.sky').getBoundingClientRect().bottom<170&&$('#work').getBoundingClientRect().top>0;n.style.background=e?getComputedStyle(e).backgroundColor:k?'#000':'';n.classList.toggle('ink',S.some(e=>{const b=e.getBoundingClientRect();return b.top<40&&b.bottom>40})||(P>.955&&!still&&fall.getBoundingClientRect().bottom>40))};addEventListener('scroll',f,{passive:true});f()})();
 
 /* Optional sound: a low hum that deepens on the way in. */
 (function(){let A,G,o=[],on=false;$('#sound').onclick=e=>{if(!A){A=new AudioContext();G=A.createGain();G.gain.value=0;const f=A.createBiquadFilter();f.type='lowpass';f.frequency.value=190;f.connect(G);G.connect(A.destination);for(const d of[1,1.503,2.01]){const q=A.createOscillator();q.type='sawtooth';q._d=d;q.frequency.value=55*d;q.connect(f);q.start();o.push(q)}}
 on=!on;A.resume();G.gain.setTargetAtTime(on?.09:0,A.currentTime,.4);e.target.textContent=on?'Turn off sound':'Turn on sound';e.target.setAttribute('aria-pressed',on)};
 addEventListener('scroll',()=>{if(on)for(const q of o)q.frequency.setTargetAtTime((55-27*P)*q._d,A.currentTime,.2)},{passive:true});document.addEventListener('visibilitychange',()=>{if(A)G.gain.setTargetAtTime(on&&!document.hidden?.09:0,A.currentTime,.2)})})();
+
+/* How UIL works: runs flow round the eight parts, drawn as characters on a tilted ring. The model sits in the middle. */
+(function(){const box=$('#ring'),c=box.querySelector('canvas'),x=c.getContext('2d'),B=[...box.querySelectorAll('button')],part=$('#part'),G='01{}[]<>=+*#%$&@';let sel=0,auto=true,next=3.2;
+const N=innerWidth<821?420:900,q=Array.from({length:N},(_,i)=>({a:Math.random()*6.2832,r:(Math.random()+Math.random()+Math.random()-1.5)*.1,y:(Math.random()+Math.random()-1),v:.16+Math.random()*.16,g:G[Math.random()*G.length|0]}));
+const pick=(i,user)=>{sel=i;if(user)auto=false;B.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));part.innerHTML='<strong>'+B[i].textContent+'</strong> '+B[i].dataset.d;wake()};B.forEach((b,i)=>b.onclick=()=>pick(i,true));
+loop(box,(t,dt)=>{const W=box.clientWidth,H=box.clientHeight,d=Math.min(devicePixelRatio||1,2);if(c.width!==Math.round(W*d)||c.height!==Math.round(H*d)){c.width=Math.round(W*d);c.height=Math.round(H*d)}x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,W,H);
+if(auto&&dt&&(next-=dt)<0){next=3.2;pick((sel+1)%B.length)}
+const nar=W<700,rx=nar?W*.36:W*.39,ry=nar?H*.42:H*.39,b=c.getBoundingClientRect(),mx=ptr.x-b.left,my=ptr.y-b.top,M=paused?0:ptr.m,R2=nar?4500:15000,sa=-Math.PI/2+sel*Math.PI/4;
+x.fillStyle='#000';x.textAlign='center';x.textBaseline='middle';
+for(const o of q){if(dt)o.a+=o.v*dt;const z=Math.sin(o.a+.6)*.5+.5+o.y*.18;let X=W/2+Math.cos(o.a)*rx*(1+o.r),Y=H/2+Math.sin(o.a)*ry*(1+o.r)+o.y*10;let k=.62+.75*z;if(M>.02){const u=mx-X,v=my-Y,w=M*R2/(u*u+v*v+R2)*.36;X+=u*w;Y+=v*w;k*=1+w}
+const near=Math.cos(o.a-sa);x.globalAlpha=clamp(.25+.6*z+(near>.93?.4:0));x.font='700 '+Math.round((nar?11:14)*k)+'px "Martian Mono",monospace';x.fillText(o.g,X,Y)}x.globalAlpha=1;
+B.forEach((e,i)=>{const a=-Math.PI/2+i*Math.PI/4;let X=W/2+Math.cos(a)*rx,Y=H/2+Math.sin(a)*ry;const w=e.offsetWidth,hh=e.offsetHeight;X=clamp(X,w/2+4,W-w/2-4);let g='';if(M>.02){const u=mx-X,v=my-Y,p=M*R2/(u*u+v*v+R2)*.05;X+=u*p;Y+=v*p}e.style.transform='translate('+(X-w/2).toFixed(1)+'px,'+(Y-hh/2).toFixed(1)+'px)'})})})();
