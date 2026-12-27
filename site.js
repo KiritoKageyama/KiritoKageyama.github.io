@@ -195,6 +195,11 @@ document.querySelectorAll('h2,.eg,.lead,.caps>div,.steps li,.brief>div,.ledger h
   /* Scroll the page without the smooth scrolling that html{scroll-behavior:smooth} would add. */
   const jump=y=>{const b=root.style.scrollBehavior;root.style.scrollBehavior='auto';scrollTo(0,y);root.style.scrollBehavior=b};
 
+  /* A menu link scrolls smoothly past held blocks. Don't hold or let go during that glide, or it would stop short. */
+  let gliding=false,idle=0;const settle=()=>{clearTimeout(idle);idle=setTimeout(()=>{gliding=false},180)};
+  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(a){gliding=true;settle()}},true);
+  addEventListener('hashchange',()=>{gliding=true;settle()});addEventListener('scroll',()=>{if(gliding)settle()},{passive:true});
+
   /* Holds `el` in place while the page scrolls `distance()` pixels, reporting progress 0..1 to onP.
      When progress reaches 1 with the block on screen, it calls onDone and unpins without moving what you see. */
   function hold(el,key,distance,onP,onDone){
@@ -203,7 +208,7 @@ document.querySelectorAll('h2,.eg,.lead,.caps>div,.steps li,.brief>div,.ledger h
     let extra=0,applied=0,top=NAV,done=false,lastW=-1,raf=0;
     const size=force=>{if(done||(!force&&innerWidth===lastW))return;lastW=innerWidth;const h=box.offsetHeight;if(!h)return;
       extra=Math.max(0,distance());if(extra<8)return finish();top=Math.max(NAV,(innerHeight-h)/2);box.style.top=top+'px';pin.style.height=(h+extra)+'px';applied=extra;drive()};
-    const drive=()=>{raf=0;if(done||!extra)return;const r=pin.getBoundingClientRect();if(r.bottom<=0&&r.top<0)return; // jumped past with the menu: wait for a real pass
+    const drive=()=>{raf=0;if(done||!extra||gliding)return;const r=pin.getBoundingClientRect();if(r.bottom<=0&&r.top<0)return; // jumped past with the menu: wait for a real pass
       const p=cl((top-r.top)/extra);onP(p);if(p>=1&&r.bottom>0)finish()};
     const finish=()=>{if(done)return;done=true;mark(key);const shift=applied&&pin.getBoundingClientRect().top<top?applied:0;
       pin.classList.remove('on');pin.style.height='';box.style.top='';if(shift)jump(scrollY-shift);removeEventListener('scroll',tick);removeEventListener('resize',onResize);onDone&&onDone()};
