@@ -179,3 +179,70 @@ if(!still){const CH='01{}[]<>/|=+*#%$&@';const decode=h=>{h.classList.remove('rv
 const settle=(e,i)=>{e.classList.remove('rv');if(paused)return;const lead=e.classList.contains('lead');e.animate(lead?[{clipPath:'inset(-10% 100% -10% 0)',opacity:.2},{clipPath:'inset(-10% -2% -10% 0)',opacity:1}]:[{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:lead?900:620,delay:Math.min(i,6)*75,easing:'cubic-bezier(.2,.75,.25,1)',fill:'backwards'})};
 const io=new IntersectionObserver(E=>{let i=0;for(const e of E)if(e.isIntersecting){const q=e.target;io.unobserve(q);if(q.matches('h2,.eg'))decode(q);else if(q.tagName==='IMG'){const f=()=>{q.classList.remove('wait');develop(q)};q.complete&&q.naturalWidth?f():(q.addEventListener('load',f,{once:true}),q.addEventListener('error',()=>q.classList.remove('wait'),{once:true}))}else settle(q,i++)}},{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('h2,.eg,.lead,.caps>div,.steps li,.brief>div,.ledger h3,.ledger dl>div,.note,.links,.all,.acc>details,.pair li,.pair p,.pair h3,.vision-card,.rm-step,.tabs').forEach(e=>{e.classList.add('rv');io.observe(e)});document.querySelectorAll('main figure img').forEach(e=>{e.classList.add('wait');io.observe(e)})}
+
+/* Pictures on the first pass. The first time a visitor scrolls down to the ECIS screens or the Reijan tour,
+   the block holds still and scrolling steps through every picture. Once they reach the last one, the block
+   lets go for the rest of the visit: the ECIS strip scrolls sideways as normal and the Reijan tabs work as before.
+   Paste this at the end of site.js. It needs nothing else from site.js and does nothing when motion is reduced. */
+(function(){
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,cl=x=>Math.min(1,Math.max(0,x)),root=document.documentElement;
+  const NAV=64;        // keep held blocks below the fixed menu
+  const ONCE='session'; // 'session': once per visit. 'always': once ever on this device. 'every': every visit.
+  const store=ONCE==='always'?localStorage:sessionStorage;
+  const seen=k=>{if(ONCE==='every')return false;try{return store.getItem('seen:'+k)==='1'}catch(e){return false}};
+  const mark=k=>{try{store.setItem('seen:'+k,'1')}catch(e){}};
+
+  /* Scroll the page without the smooth scrolling that html{scroll-behavior:smooth} would add. */
+  const jump=y=>{const b=root.style.scrollBehavior;root.style.scrollBehavior='auto';scrollTo(0,y);root.style.scrollBehavior=b};
+
+  /* Holds `el` in place while the page scrolls `distance()` pixels, reporting progress 0..1 to onP.
+     When progress reaches 1 with the block on screen, it calls onDone and unpins without moving what you see. */
+  function hold(el,key,distance,onP,onDone){
+    const pin=document.createElement('div'),box=document.createElement('div');pin.className='pin on';box.className='pin-box';
+    el.parentNode.insertBefore(pin,el);box.append(el);pin.append(box);
+    let extra=0,applied=0,top=NAV,done=false,lastW=-1,raf=0;
+    const size=force=>{if(done||(!force&&innerWidth===lastW))return;lastW=innerWidth;const h=box.offsetHeight;if(!h)return;
+      extra=Math.max(0,distance());if(extra<8)return finish();top=Math.max(NAV,(innerHeight-h)/2);box.style.top=top+'px';pin.style.height=(h+extra)+'px';applied=extra;drive()};
+    const drive=()=>{raf=0;if(done||!extra)return;const r=pin.getBoundingClientRect();if(r.bottom<=0&&r.top<0)return; // jumped past with the menu: wait for a real pass
+      const p=cl((top-r.top)/extra);onP(p);if(p>=1&&r.bottom>0)finish()};
+    const finish=()=>{if(done)return;done=true;mark(key);const shift=applied&&pin.getBoundingClientRect().top<top?applied:0;
+      pin.classList.remove('on');pin.style.height='';box.style.top='';if(shift)jump(scrollY-shift);removeEventListener('scroll',tick);removeEventListener('resize',onResize);onDone&&onDone()};
+    const tick=()=>{if(!raf)raf=requestAnimationFrame(drive)},onResize=()=>size(false);
+    addEventListener('scroll',tick,{passive:true});addEventListener('resize',onResize);
+    const d=el.closest('details');if(d)d.addEventListener('toggle',()=>d.open&&size(true));
+    addEventListener('load',()=>size(true));if(document.fonts)document.fonts.ready.then(()=>size(true));size(true);
+  }
+
+  /* ECIS: a thin rail in place of the browser scrollbar, mouse dragging, and the first-pass slide. */
+  const strip=document.querySelector('.phones');
+  if(strip){
+    const rail=document.createElement('div'),thumb=document.createElement('i');rail.className='rail';rail.setAttribute('aria-hidden','true');rail.append(thumb);strip.after(rail);
+    const paint=()=>{const w=strip.scrollWidth,c=strip.clientWidth;rail.hidden=w<=c+2;thumb.style.width=(c/w*100)+'%';thumb.style.left=(strip.scrollLeft/w*100)+'%'};
+    strip.addEventListener('scroll',paint,{passive:true});addEventListener('resize',paint);addEventListener('load',paint);paint();
+    const seek=e=>{const r=rail.getBoundingClientRect();strip.scrollLeft=cl((e.clientX-r.left)/r.width)*strip.scrollWidth-strip.clientWidth/2};
+    let railDown=false;rail.addEventListener('pointerdown',e=>{railDown=true;rail.setPointerCapture(e.pointerId);seek(e)});
+    rail.addEventListener('pointermove',e=>railDown&&seek(e));rail.addEventListener('pointerup',()=>railDown=false);
+    let drag=null;strip.addEventListener('dragstart',e=>e.preventDefault());
+    strip.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;drag={x:e.clientX,l:strip.scrollLeft};strip.classList.add('drag')});
+    addEventListener('pointermove',e=>{if(drag)strip.scrollLeft=drag.l-(e.clientX-drag.x)});
+    addEventListener('pointerup',()=>{if(drag){drag=null;strip.classList.remove('drag')}});
+    if(!reduce&&!seen('ecis')){
+      strip.classList.add('held');
+      hold(wrapPair(strip,rail),'ecis',
+        ()=>(strip.scrollWidth-strip.clientWidth)*1.1,
+        p=>{strip.scrollLeft=p*(strip.scrollWidth-strip.clientWidth)},
+        ()=>strip.classList.remove('held'));
+    }
+  }
+  function wrapPair(a,b){const g=document.createElement('div');g.className='pin-pair';a.parentNode.insertBefore(g,a);g.append(a,b);return g}
+
+  /* Reijan: the tour steps through its screens on the first pass, then the tabs work as before. */
+  const tour=document.querySelector('#tour');
+  if(tour&&!reduce&&!seen('tour')){
+    const tabs=[...tour.querySelectorAll('.tabs button')];let cur=tabs.findIndex(b=>b.getAttribute('aria-pressed')==='true');
+    if(tabs.length>1){
+      tour.classList.add('held');
+      hold(tour,'tour',()=>tabs.length*innerHeight*.4,p=>{const i=Math.min(tabs.length-1,Math.floor(p*tabs.length));if(i!==cur){cur=i;tabs[i].click()}},()=>tour.classList.remove('held'));
+    }
+  }
+})();
