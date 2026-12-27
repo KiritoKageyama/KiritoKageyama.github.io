@@ -170,7 +170,7 @@ document.querySelectorAll('main>section').forEach((sec,i,all)=>{if(!i)return;con
 loop(c,t=>{const f=Math.floor(t*7);if(f===old&&!c._k)return;old=f;const W=c.clientWidth,H=c.clientHeight,d=Math.min(devicePixelRatio||1,2);if(c.width!==Math.round(W*d)){c.width=Math.round(W*d);c.height=Math.round(H*d)}x.setTransform(d,0,0,d,0,0);x.fillStyle=getComputedStyle(prev).backgroundColor;x.fillRect(0,0,W,H);x.fillStyle=getComputedStyle(sec).backgroundColor;x.font='700 15px "Martian Mono",monospace';x.textBaseline='top';const cw=x.measureText('#').width,n=Math.ceil(W/cw)+1,rows=Math.round(H/14);
 for(let j=0;j<rows;j++){let l='';for(let k=0;k<n;k++){const q=(j+1)/rows+.2*Math.sin(k*.21+j*.7+f*.11)+.16*Math.sin(k*.083-f*.07);l+=RAMP[Math.round(clamp(q)*9)]}x.fillText(l,0,j*14)}x.fillRect(0,H-3,W,3)})});
 /* Pictures arrive as characters, then resolve. */
-function develop(im){if(paused||!im.naturalWidth||im._busy)return;const W=im.offsetWidth,H=im.offsetHeight;if(!W||!H)return;const c=document.createElement('canvas'),x=c.getContext('2d'),d=Math.min(devicePixelRatio||1,1.5),cw=W<420?7:10,ch=W<420?12:17,n=Math.ceil(W/cw),m=Math.ceil(H/ch),k=document.createElement('canvas');k.width=n;k.height=m;const y=k.getContext('2d',{willReadFrequently:true});let D;try{y.drawImage(im,0,0,n,m);D=y.getImageData(0,0,n,m).data}catch(e){return}
+function develop(im){if(paused||!im.naturalWidth||im._busy)return;const W=im.offsetWidth,H=im.offsetHeight;if(!W||!H)return;im.parentElement.style.position='relative';const c=document.createElement('canvas'),x=c.getContext('2d'),d=Math.min(devicePixelRatio||1,1.5),cw=W<420?7:10,ch=W<420?12:17,n=Math.ceil(W/cw),m=Math.ceil(H/ch),k=document.createElement('canvas');k.width=n;k.height=m;const y=k.getContext('2d',{willReadFrequently:true});let D;try{y.drawImage(im,0,0,n,m);D=y.getImageData(0,0,n,m).data}catch(e){return}
 im._busy=true;c.className='dev';c.style.cssText='left:'+im.offsetLeft+'px;top:'+im.offsetTop+'px;width:'+W+'px;height:'+H+'px;border-radius:'+getComputedStyle(im).borderRadius;c.width=W*d;c.height=H*d;x.scale(d,d);x.font='700 '+ch*.8+'px "Martian Mono",monospace';x.textBaseline='top';x.fillStyle='#0b0c10';x.fillRect(0,0,W,H);const on=[];
 for(let j=0;j<m;j++)for(let i=0;i<n;i++){const q=(j*n+i)*4,l=Math.max(D[q],D[q+1],D[q+2])/255,v=Math.min(1,l*1.25+.1);x.fillStyle='rgb('+[0,1,2].map(z=>Math.min(255,D[q+z]*1.25+22|0))+')';x.fillText(RAMP[Math.round(v*9)],i*cw,j*ch);on.push([i,j,.35+.45*(j/m)+.3*Math.random()])}
 on.sort((a,b)=>a[2]-b[2]);im.parentElement.style.position='relative';im.parentElement.append(c);im.classList.remove('wait');let p=0,t0=performance.now();(function go(now){const t=(now-t0)/1300;while(p<on.length&&on[p][2]<t){x.clearRect(on[p][0]*cw,on[p][1]*ch,cw+.5,ch+.5);p++}if(p<on.length&&!paused&&c.isConnected)requestAnimationFrame(go);else{c.remove();im._busy=false}})(t0)}
@@ -232,10 +232,10 @@ document.querySelectorAll('h2,.eg,.lead,.caps>div,.steps li,.brief>div,.ledger h
     addEventListener('pointermove',e=>{if(drag)strip.scrollLeft=drag.l-(e.clientX-drag.x)});
     addEventListener('pointerup',()=>{if(drag){drag=null;strip.classList.remove('drag')}});
     if(!reduce&&!seen('ecis')){
-      strip.classList.add('held');
+      strip.classList.add('held');let travel=0;
       hold(wrapPair(strip,rail),'ecis',
-        ()=>(strip.scrollWidth-strip.clientWidth)*1.1,
-        p=>{strip.scrollLeft=p*(strip.scrollWidth-strip.clientWidth)},
+        ()=>{travel=strip.scrollWidth-strip.clientWidth;return travel<8?0:Math.max(travel*1.5,strip.children.length*innerHeight*.3)},
+        p=>{strip.scrollLeft=p*travel},
         ()=>strip.classList.remove('held'));
     }
   }
@@ -247,7 +247,7 @@ document.querySelectorAll('h2,.eg,.lead,.caps>div,.steps li,.brief>div,.ledger h
     const tabs=[...tour.querySelectorAll('.tabs button')];let cur=tabs.findIndex(b=>b.getAttribute('aria-pressed')==='true');
     if(tabs.length>1){
       tour.classList.add('held');
-      hold(tour,'tour',()=>tabs.length*innerHeight*.4,p=>{const i=Math.min(tabs.length-1,Math.floor(p*tabs.length));if(i!==cur){cur=i;tabs[i].click()}},()=>tour.classList.remove('held'));
+      hold(tour,'tour',()=>tabs.length*innerHeight*.3,p=>{const i=Math.min(tabs.length-1,Math.floor(p*tabs.length));if(i!==cur){cur=i;tabs[i].click()}},()=>tour.classList.remove('held'));
     }
   }
 })();
